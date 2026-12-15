@@ -24,7 +24,7 @@ python build_edition.py
 | File | SHA-256 |
 |:--|:--|
 | Input · `.local/m8-2_014.upd` | `99f5254847a92c68086f37b1a4140c359379801b479df12052136abb73f09ed0` |
-| Final · `build/M8-Atelier-2_014-performance-experimental.upd` | `fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd` |
+| Final · `build/M8-Atelier-2_014-performance.upd` | `fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd` |
 
 The final file is 5,017,486 bytes. Each stage writes a JSON manifest next to its output. Running the same command again verifies existing files. The intermediate colour, Film, WB and Tri-X images are build dependencies. Only the final image combines the features shown in the README. Keep firmware files out of version control.
 
@@ -32,7 +32,7 @@ The final file is 5,017,486 bytes. Each stage writes a JSON manifest next to its
 
 ## Reproduce the offline release
 
-Run `python make_release.py` after the build. [The packager](../make_release.py) verifies both firmware hashes and writes `build/release/M8-Atelier-2.014.html`. It records the 29,941 differences as offsets and XOR masks, with the [browser code](../packaging/patcher.template) and licence notices. The patcher runs offline. It checks SHA-256 before and after applying the changes and can verify the copy on the card. The result is identical to the final image in the table above.
+Run `python make_release.py` after the build. If you have an older patcher, move it out of `build/release/` first. The packager checks existing files and refuses to overwrite them. [The packager](../make_release.py) verifies both firmware hashes and writes `build/release/M8-Atelier-2.014.html`. It records the 29,941 differences as offsets and XOR masks, with the [browser code](../packaging/patcher.template) and licence notices. The patcher runs offline. It checks SHA-256 before and after applying the changes and can verify the copy on the card. The result is identical to the final image in the table above.
 
 See [How to flash your Leica M8](../README.md#how-to-flash-your-leica-m8) for preparation, installation and rollback.
 
@@ -93,7 +93,7 @@ python check_awb_dsp.py
 
 - [The DSP check](../check_awb_dsp.py) reassembled the gain routine and matched 2,560 cases across 320 synthetic scenes and eight request variants. Natural changed 289 of 320 eligible test requests and Ambient changed 309. These are checks of the gain formula.
 - [The capture check](../check_capture.py) saved a 21,049,052-byte synthetic DNG in 166 blocks with the sensor strip unchanged. Its separate near-grey calculation exercises the [M9 reference model](../balance.py).
-- [The combined ARM tests](../test_edition.py) compare the startup clear, boundary words and final register state. They also exercise the actual writer with three stream lengths and service intervals of 1, 3, 11 and 44 blocks. The README reports the complete RAW stream at interval 1. The isolated small-transfer experiment in [test_performance.py](../test_performance.py) uses small writes throughout. The Performance Edition returns to larger writes after the first transfer.
+- [The combined ARM tests](../test_edition.py) compare the startup clear, boundary words and final register state. They also exercise the actual writer with three stream lengths and service intervals of 1, 3, 11 and 44 blocks. The README reports the complete RAW stream at interval 1. The separate writer test in [test_performance.py](../test_performance.py) uses small writes throughout. The Performance Edition returns to larger writes after the first transfer.
 
 ### JPEG measurements
 

@@ -1,4 +1,4 @@
-"""Build and audit one experimental M8 2.014 image for personal use."""
+"""Build and audit the intermediate Leica M8 2.014 colour images."""
 import argparse
 import hashlib
 import json
@@ -13,10 +13,11 @@ import m8lut as lut
 
 STOCK = '99f5254847a92c68086f37b1a4140c359379801b479df12052136abb73f09ed0'
 BASE = 'b84e42a32c0e774918602e1caf1b466329129f0566726c7af16a0627702b51ed'
+INTERMEDIATE_STATUS = 'Intermediate build only. Camera verification applies to the final Performance Edition.'
 DEFAULT = sources.LOCAL / 'm8-2_014.upd'
-OUTPUT = sources.ROOT / 'build' / 'M8-Atelier-2_014-experimental.upd'
-SPECTRAL = OUTPUT.with_name('M8-Atelier-2_014-spectral-experimental.upd')
-TUNGSTEN = OUTPUT.with_name('M8-Atelier-2_014-tungsten-experimental.upd')
+OUTPUT = sources.ROOT / 'build' / 'M8-Atelier-2_014-base.upd'
+SPECTRAL = OUTPUT.with_name('M8-Atelier-2_014-spectral.upd')
+TUNGSTEN = OUTPUT.with_name('M8-Atelier-2_014-tungsten.upd')
 # Matrix in linear sRGB. Nudge green towards blue and keep red lights distinct.
 NIGHT = np.array([[1.035, -.035, 0.], [.025, .925, .050], [-.040, .135, .905]])
 # De-emphasize the green/magenta axis while preserving the neutral line and Y.
@@ -115,7 +116,7 @@ def audit(stock, base, out, spectral=False):
                 bytes=len(out), pxa_sha256=sha(out[p:p+size]), sources=sources.PINS,
                 changed_jpeg_bytes=sum(x != y for x, y in zip(base, out)),
                 changed_pxa_bytes=sum(x != y for x, y in zip(base, stock)),
-                hardware_status='Combined firmware untested on camera')
+                hardware_status=INTERMEDIATE_STATUS)
 
 
 def build_tungsten(stock):

@@ -29,7 +29,8 @@ code,pre { overflow-wrap:anywhere; white-space:pre-wrap; font-size:.87rem }
 <header>Leica M8 &nbsp; / &nbsp; 2.014</header>
 <h1>M8 Atelier</h1>
 <p>Performance Edition · Offline firmware patcher</p>
-<p class="warn"><strong>Experimental, tested in emulation only.</strong> A failed boot can prevent SD recovery and require service. Back up your settings and keep a separate stock recovery card. Read the flashing guide before installing.</p>
+<p><strong>Verified on a physical Leica M8.</strong> The maintainer updated one camera from stock firmware 2.014. The update succeeded, the camera started normally and the SD card and all camera functions worked as expected.</p>
+<p class="warn"><strong>Unofficial firmware.</strong> A failed boot can prevent SD recovery and require service. Back up your settings and keep a separate stock recovery card. Read the flashing guide before installing.</p>
 <section>
 <label for="file">Choose the unmodified Leica 2.014 update</label>
 <input type="file" id="file" accept=".upd,.UPD">

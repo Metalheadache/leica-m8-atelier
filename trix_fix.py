@@ -1,9 +1,9 @@
 """Repair the AWB build's Tri-X selector without changing the film rendering tables."""
 import json
 import awb_build as awb
-from atelier import sha, require, lut
+from atelier import INTERMEDIATE_STATUS, sha, require, lut
 
-OUTPUT=awb.OUTPUT.with_name('M8-Atelier-2_014-trix-fix-experimental.upd')
+OUTPUT=awb.OUTPUT.with_name('M8-Atelier-2_014-trix-fix.upd')
 DIGEST='f40b34553776f2358d41ca37cf73689f3e17b46d06cd95626c5c1b0b4d6fb22e'
 
 def build():
@@ -17,7 +17,7 @@ def build():
     require(sha(fixed)==DIGEST,'Unexpected output')
     return fixed,dict(base_sha256=sha(original),candidate_sha256=DIGEST,bytes=len(fixed),
                       changed_file_offsets=[offset+1,offset+2],recipe='sRGB, contrast Medium High, saturation Low',
-                      status='Hardware verification pending. Reselect Tri-X after installation.')
+                      status=INTERMEDIATE_STATUS)
 
 def verify():
     data,report=build()

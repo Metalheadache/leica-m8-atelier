@@ -28,7 +28,7 @@ def main():
     for script in ("awb_build.py", "trix_fix.py", "edition.py"):
         run(script)
     print("Verified Performance Edition:", edition.OUTPUT)
-    print("Experimental firmware. No physical camera test.")
+    print(edition.HARDWARE_STATUS)
 
 
 if __name__ == "__main__":

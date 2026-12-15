@@ -9,7 +9,7 @@ import m8_dngpatch as d
 import m8_infotest as info
 
 SOURCE = Path(__file__).with_suffix('.s')
-OUTPUT = fw.TUNGSTEN.with_name('M8-Atelier-2_014-film-page-experimental.upd')
+OUTPUT = fw.TUNGSTEN.with_name('M8-Atelier-2_014-film-page.upd')
 TUNGSTEN_SHA = 'b1e5c99490d2c8a39925754c0deb84eb8af34421ddbcee8b079f35559931bd30'
 CANDIDATE_SHA = '38fad2281056f0f79f8c03b21a47fa634af9c484eec3c5807027991135f9190f'
 LO, HI = 0x2abd0, 0x2b6e8
@@ -43,7 +43,7 @@ def build():
     return out,dict(candidate_sha256=sha(out),tungsten_sha256=TUNGSTEN_SHA,stock_sha256=fw.STOCK,
                     bytes=len(out),source_sha256=sha(SOURCE.read_bytes()),code_sha256=sha(code),
                     changed_bytes=sum(x!=y for x,y in zip(base[a:b],out[a:b])),
-                    allowed_file_range_end_exclusive=[a,b],hardware_status='Experimental, no physical test of this build')
+                    allowed_file_range_end_exclusive=[a,b],hardware_status=fw.INTERMEDIATE_STATUS)
 
 
 def verify():

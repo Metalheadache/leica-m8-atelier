@@ -1,4 +1,4 @@
-"""Isolated lab experiments based on the Tri-X repair. No card or startup changes."""
+"""Isolated writer and JPEG test variants based on the Tri-X repair."""
 import struct
 from pathlib import Path
 import jpeg_lab as lab

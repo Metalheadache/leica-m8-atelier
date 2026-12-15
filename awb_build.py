@@ -1,15 +1,15 @@
-"""Isolated Auto WB candidate on top of the verified M8 Film page build."""
+"""Build the intermediate Auto WB image from the verified Film page stage."""
 import json
 import tempfile
 from pathlib import Path
 import film_page as film
-from atelier import require,sha,lut
+from atelier import INTERMEDIATE_STATUS, require, sha, lut
 import m8_asm
 import m8_infotest as info
 import bf_split
 
 ROOT=Path(__file__).resolve().parent
-OUTPUT=film.OUTPUT.with_name('M8-Atelier-2_014-awb-experimental.upd')
+OUTPUT=film.OUTPUT.with_name('M8-Atelier-2_014-awb.upd')
 CANDIDATE_SHA='b88bf199d9e22a98453a049a2214fb85a3dc70d107b5e7fbe876067411761d91'
 DSP_SHA='8a812448ecd41aae30e8a576b4ae0d644679a9ec176e60636eb9d4e5b62800a0'
 LO=film.LO
@@ -83,7 +83,7 @@ def build():
     return out,dict(base_sha256=sha(original),candidate_sha256=sha(out),bytes=len(out),
                     arm_changed=sum(x!=y for x,y in zip(new,pxa)),
                     dsp_changed=sum(x!=y for x,y in zip(dsp_block(original)[1],dsp_block(out)[1])),
-                    dsp_sha256=DSP_SHA,hardware_status='No physical test. New BF561 and ARM code.',
+                    dsp_sha256=DSP_SHA,hardware_status=INTERMEDIATE_STATUS,
                     default='Leica Original',retention='Volatile, power cycle returns to stock AWB')
 
 def verify():
