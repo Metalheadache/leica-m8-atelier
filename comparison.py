@@ -1,4 +1,4 @@
-"""Render matched detail samples with the final firmware's JPEG tables."""
+"""Render both full compositions with the final firmware's JPEG tables."""
 import argparse
 from pathlib import Path
 
@@ -9,11 +9,7 @@ from skimage.color import deltaE_ciede2000, rgb2lab
 import edition
 import preview
 
-# Positions on the 980 x 659 binned frames from the Photography Blog M8.2 review.
-DETAILS = [
-    ("04", slice(137, 377), slice(266, 650)),
-    ("11", slice(192, 432), slice(302, 686)),
-]
+FRAMES = ("04", "11")
 NAMES = ("classic", "portrait", "tungsten", "trix")
 
 
@@ -24,15 +20,15 @@ def main():
     args = parser.parse_args()
     data = edition.verify()
     args.out.mkdir(parents=True, exist_ok=True)
-    for number, rows, cols in DETAILS:
+    for number in FRAMES:
         frame = preview.read_frame(args.folder / f"leica_m82_{number}.dng")
         if frame.shape != (659, 980, 3):
             raise ValueError("Unexpected sample dimensions")
-        crop = frame[rows, cols]
-        classic = preview.render(data, crop, preview.LOOKS[0])
+        classic = preview.render(data, frame, preview.LOOKS[0])
+        reference = rgb2lab(classic)
         for name, look in zip(NAMES, preview.LOOKS, strict=True):
-            result = preview.render(data, crop, look)
-            delta = deltaE_ciede2000(rgb2lab(classic), rgb2lab(result))
+            result = preview.render(data, frame, look)
+            delta = deltaE_ciede2000(reference, rgb2lab(result))
             print(f"{number}  {look[0]:14}  median ΔE00 vs Classic {np.median(delta):.2f}")
             with (args.out / f"{number}-{name}.png").open("xb") as fp:
                 Image.fromarray(result).save(fp, format="PNG", optimize=True)

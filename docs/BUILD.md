@@ -30,6 +30,12 @@ The final file is 5,017,486 bytes. Each stage writes a JSON manifest next to its
 
 **Hardware limits.** Matching hashes establish reproducibility. This build has no physical boot, capture or timing test. The simulation supplies storage, timer, button and EEPROM services. It does not validate the physical link between processors, power loss, SD card behaviour or the updater. A camera that fails to start may require service. See the [upstream recovery notes](https://github.com/gasdevmco/leica-m8-firmware/tree/8e936322b887aa4c4e8eff505f54ee43b5feb1ad#safety-and-recovery).
 
+## Reproduce the offline release
+
+Run `python make_release.py` after the build. [The packager](../make_release.py) verifies both firmware hashes and writes `build/release/M8-Atelier-2.014.html`. It records the 29,941 differences as offsets and XOR masks, with the [browser code](../packaging/patcher.template) and licence notices. The patcher runs offline. It checks SHA-256 before and after applying the changes and can verify the copy on the card. The result is identical to the final image in the table above.
+
+See [How to flash your Leica M8](../README.md#how-to-flash-your-leica-m8) for preparation, installation and rollback.
+
 ## How the looks work
 
 Each Film selection updates three fields in the working profile. Saved user profiles retain their own settings. The original profile labels and ICC colour spaces still apply.
@@ -57,14 +63,14 @@ python preview.py samples/leica_m82_04.dng --open
 python preview.py samples/leica_m82_11.dng --open
 ```
 
-[comparison.py](../comparison.py) reads the verified final image, bins the Bayer data, applies as-shot white balance and renders the same 384 × 240 region for each preset. The PNGs in `build/comparison/` use display sRGB. [preview.py](../preview.py) renders the full framing from the same colour tables in the Tungsten stage. Each generated HTML page contains the photographs. The preview omits lens corrections, sharpening, noise reduction and JPEG compression.
+[comparison.py](../comparison.py) reads the verified final image, bins the Bayer data, applies as-shot white balance and renders the full composition at 980 × 659 for each preset. The PNGs in `build/comparison/` use display sRGB. [preview.py](../preview.py) renders the full framing from the same colour tables in the Tungsten stage. Each generated HTML page contains the photographs. The preview omits lens corrections, sharpening, noise reduction and JPEG compression.
 
-Median pixel difference from Classic on the two displayed crops, in CIEDE2000 units, is shown below. A larger value describes a bigger colour change. It does not grade image quality or accuracy against physical film.
+Median pixel difference from Classic across the two full frames, in CIEDE2000 units, is shown below. A larger value describes a bigger colour change. It does not grade image quality or accuracy against physical film.
 
-| Crop | Portrait 160 | Tungsten 800 | Tri-X 400 |
+| Frame | Portrait 160 | Tungsten 800 | Tri-X 400 |
 |:--|--:|--:|--:|
-| 04 · Giraffe | 5.89 | 8.65 | 10.77 |
-| 11 · Blue car | 3.51 | 6.74 | 15.81 |
+| 04 · Giraffe | 5.55 | 8.49 | 10.22 |
+| 11 · Blue car | 3.76 | 6.02 | 7.41 |
 
 ## Verify the results
 

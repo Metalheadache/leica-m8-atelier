@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>M8 Atelier · Performance Edition</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#181818; color:#f4f2ed; font:16px/1.55 system-ui,sans-serif }
+main { max-width:680px; margin:6vh auto; padding:1.5rem }
+header { letter-spacing:.16em; text-transform:uppercase; font-size:.77rem; font-weight:600 }
+header::before { content:''; display:inline-block; width:10px; height:10px; border-radius:50%; background:#f03232; margin-right:10px }
+h1 { font-size:clamp(2rem,6vw,3rem); letter-spacing:-.04em; line-height:1.15; margin:.6em 0 .3em }
+p { color:#ccc9c1 }
+section { background:#252525; padding:1.5rem; margin:2rem 0; border-radius:.5rem }
+label { display:block; font-weight:650 }
+input { width:100%; margin:1em 0; font-size:.94rem }
+input::file-selector-button, a { background:#f4f2ed; color:#181818; border:none; padding:.8rem 1rem; border-radius:4px; margin-right:1em; cursor:pointer; font-weight:600 }
+a { display:inline-block; text-decoration:none; margin-top:1em }
+[hidden] { display:none }
+#status { display:block; font-size:.95rem; color:#c5d9c1 }
+#status.error { color:#ffb0a7 }
+.warn { padding-left:1rem; border-left:3px solid #f03232 }
+details { border-top:1px solid #444; padding:1rem 0; font-size:.92rem }
+summary { cursor:pointer }
+code,pre { overflow-wrap:anywhere; white-space:pre-wrap; font-size:.87rem }
+</style>
+<main>
+<header>Leica M8 &nbsp; / &nbsp; 2.014</header>
+<h1>M8 Atelier</h1>
+<p>Performance Edition · Offline firmware patcher</p>
+<p class="warn"><strong>Experimental, tested in emulation only.</strong> A failed boot can prevent SD recovery and require service. Back up your settings and keep a separate stock recovery card. Read the flashing guide before installing.</p>
+<section>
+<label for="file">Choose the unmodified Leica 2.014 update</label>
+<input type="file" id="file" accept=".upd,.UPD">
+<output id="status" role="status">Your file stays in this browser. You can also select the finished card copy to check it.</output>
+<a id="save" hidden download="M8-2_014.UPD">Save M8-2_014.UPD</a>
+<noscript>Enable JavaScript to apply and verify the patch.</noscript>
+</section>
+<p>Keep the original file separate. Save the new update in an empty folder, then copy it to the root of your camera-formatted SD card. Check the filename and verify the card copy above.</p>
+<details><summary>SHA-256 checksums</summary>
+<p>Original Leica 2.014<br><code>__STOCK__</code></p>
+<p>Atelier Performance Edition<br><code>__RESULT__</code></p>
+</details>
+<details><summary>Credits and licences</summary><pre>__NOTICES__</pre></details>
+</main>
+<script>
+'use strict';
+const STOCK = '__STOCK__', RESULT = '__RESULT__', SIZE = __SIZE__;
+const delta = atob('__DELTA__');
+const input = document.getElementById('file');
+const statusLine = document.getElementById('status');
+const save = document.getElementById('save');
+async function digest(data) {
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+}
+async function patch(file) {
+  if (file.size !== SIZE) throw Error('Unexpected size. Select the unzipped M8 2.014 update.');
+  if (!globalThis.crypto?.subtle) throw Error('This browser cannot verify offline checksums. Try a current browser.');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const hash = await digest(bytes);
+  if (hash === RESULT) return null;
+  if (hash !== STOCK) throw Error('Unrecognized SHA-256. Use the original Leica M8 2.014 update.');
+  for (let i = 0; i < delta.length; i += 4) {
+    const pos = (delta.charCodeAt(i) << 16) | (delta.charCodeAt(i+1) << 8) | delta.charCodeAt(i+2);
+    bytes[pos] ^= delta.charCodeAt(i+3);
+  }
+  if (await digest(bytes) !== RESULT) throw Error('Output check failed. Discard this patcher.');
+  return new Blob([bytes], {type:'application/octet-stream'});
+}
+input.addEventListener('change', async () => {
+  save.hidden = true;
+  if (save.href) URL.revokeObjectURL(save.href);
+  save.removeAttribute('href');
+  statusLine.className = '';
+  const file = input.files[0];
+  if (!file) { statusLine.textContent = 'Select a firmware file.'; return; }
+  input.disabled = true;
+  statusLine.textContent = 'Checking SHA-256…';
+  try {
+    const result = await patch(file);
+    if (result) {
+      save.href = URL.createObjectURL(result);
+      save.hidden = false;
+      statusLine.textContent = 'Original and patched files verified. Save the update separately from the original.';
+    } else {
+      statusLine.textContent = 'Verified Atelier Performance Edition. ' +
+        (file.name === 'M8-2_014.UPD' ? 'The filename matches.' : 'Rename the card copy to M8-2_014.UPD.');
+    }
+  } catch (err) {
+    statusLine.className = 'error';
+    statusLine.textContent = err.message;
+  } finally {
+    input.disabled = false;
+    input.value = '';
+  }
+});
+</script>
+</html>

@@ -4,7 +4,7 @@
 
 Atelier puts four JPEG looks on the INFO button. The colour presets add a subtle film character while keeping the M8’s distinctive CCD colour. Leica Classic preserves the original sRGB rendering, and Tri-X 400 gives you a dedicated black-and-white option.
 
-[Compare the presets](#film-presets) · [Camera controls](#camera-controls) · [Performance and JPEG quality](#performance-and-jpeg-quality) · [Build and test](docs/BUILD.md) · [Credits](#credits-and-licences)
+[Flash the M8](#how-to-flash-your-leica-m8) · [Compare the presets](#film-presets) · [Camera controls](#camera-controls) · [Performance and JPEG quality](#performance-and-jpeg-quality) · [Build and test](docs/BUILD.md) · [Credits](#credits-and-licences)
 
 | Film presets | Auto white balance | Quick RAW |
 |:---:|:---:|:---:|
@@ -13,20 +13,20 @@ Atelier puts four JPEG looks on the INFO button. The colour presets add a subtle
 *Emulated 320 × 240 screens from the Performance Edition.*
 
 > [!WARNING]
-> This unofficial build has been tested in emulation only. A failed boot can prevent recovery from an SD card and require service. The repository contains source code and colour profiles. You supply your own unmodified Leica M8 2.014 update.
+> This unofficial build has been tested in emulation only. A failed boot can prevent recovery from an SD card and require service. The [offline release patcher](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1) uses your original Leica M8 2.014 update. [Read the flashing instructions](#how-to-flash-your-leica-m8) before installing.
 
 ## Film presets
 
-The two columns show matching details from the same pair of DNGs. Compare the sunlit brick and white doors on the left, then the blue paint and chrome on the right. Each column keeps the framing, exposure and recorded white balance fixed.
+Each row shows the same two photographs, edge to edge. Look down the left column to see how the presets handle sunlit brick, skin tones and deep shade. On the right, follow the blue paint from the bright reflection on the bonnet into the darker wheel arch. Exposure and recorded white balance stay fixed. Select any image for a larger view.
 
 | Preset | 04 · Warm brick and shade | 11 · Blue paint and chrome |
 |:--|:--:|:--:|
-| **Leica Classic** | ![Classic rendering of a giraffe against a brick wall](docs/images/04-classic.png) | ![Classic rendering of blue paint and a headlamp](docs/images/11-classic.png) |
+| **Leica Classic** | ![Leica Classic on visitors watching a giraffe in the sun](docs/images/04-classic.png) | ![Leica Classic on a blue car with a white stripe](docs/images/11-classic.png) |
 | **Portrait 160** | ![Portrait 160 on the sunlit wall and giraffe](docs/images/04-portrait.png) | ![Portrait 160 on the blue car](docs/images/11-portrait.png) |
 | **Tungsten 800** | ![Tungsten 800 on the sunlit wall and giraffe](docs/images/04-tungsten.png) | ![Tungsten 800 on the blue car](docs/images/11-tungsten.png) |
 | **Tri-X 400** | ![Tri-X monochrome rendering of the wall and giraffe](docs/images/04-trix.png) | ![Tri-X monochrome rendering of the headlamp](docs/images/11-trix.png) |
 
-These are **simulated JPEG colour and tone** from the final firmware tables. The camera’s own demosaicing, sharpening, noise reduction and encoder can change the result. The comparison uses small excerpts of `leica_m82_04.dng` and `leica_m82_11.dng` from [Kevin Carter’s Leica M8.2 review for Photography Blog](https://www.photographyblog.com/reviews/leica_m82_review). The source photographs belong to their respective rights holders and are outside the code licence. [Reproduce the comparison](docs/BUILD.md#render-the-comparisons).
+These are **simulated JPEG colour and tone** from the final firmware tables. The camera’s own demosaicing, sharpening, noise reduction and encoder can change the result. These 980 × 659 previews show the full compositions of `leica_m82_04.dng` and `leica_m82_11.dng` from [Kevin Carter’s Leica M8.2 review for Photography Blog](https://www.photographyblog.com/reviews/leica_m82_review). The source photographs belong to their respective rights holders and are outside the code licence. [Reproduce the comparison](docs/BUILD.md#render-the-comparisons).
 
 - **Leica Classic** keeps the stock sRGB Standard matrices and tone curve. Use it as the reference for colour and contrast.
 - **Portrait 160** draws on Portra 160 printed on Portra Endura. In these frames it warms the brick and shifts the blue paint slightly toward cyan.
@@ -80,6 +80,34 @@ JPG Fine raises the encoder quality setting from **97 to 98**. Basic stays at **
 | M8.2 · ISO 2500 at dusk | 9.96 → 11.41 MB | +14.6% | 46.63 → 49.55 dB | +2.92 dB |
 
 The higher setting preserved more luminance detail in all four simulations and produced larger files. Extra bytes can offset the earlier write request. These figures describe the test encoder. [Measurement method, samples and checks](docs/BUILD.md#verify-the-results).
+
+## How to flash your Leica M8
+
+> [!CAUTION]
+> **Leica M8 · 2.014 only.** This unofficial build changes startup, settings and image processing. It has passed emulator tests only. A failed boot can disable SD recovery and require service. If you cannot accept that risk, keep the stock firmware.
+
+### Prepare the update
+
+1. **Back up your photographs and record your settings.** Formatting erases the card. The update can reset user profiles, settings and file numbering. Fully charge the battery.
+2. **Prepare a recovery card first.** Format a spare SD card in the camera. With the camera off, use a card reader to put the unmodified Leica 2.014 update at the top level of the card as `M8-2_014.UPD`. Label this card **Stock** and set it aside.
+3. **Get the [Atelier release](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1).** Download `M8-Atelier-2.014.html` from Assets and open it in a browser. Choose your original, unzipped Leica M8 2.014 update. The offline patcher checks the original, applies the prebuilt changes and checks the result. Save the new `M8-2_014.UPD` in a separate empty folder to protect the original. You can also [build the same file from source](docs/BUILD.md).
+4. **Prepare a second SD card for Atelier.** Format it in the camera, switch off, and use a card reader to copy only the finished `M8-2_014.UPD` to the root of the card, outside DCIM. Do not copy the HTML file or a source archive to the card.
+5. **Check the card copy.** Select the file on the second card in the offline patcher. It must report **Verified Atelier Performance Edition** and confirm the filename. Stop if verification fails. The file is 5,017,486 bytes. Both the stock and modified files use the same name and size, so check the SHA-256 to tell them apart.
+
+| File | SHA-256 |
+|:--|:--|
+| Original Leica 2.014 | `99f5254847a92c68086f37b1a4140c359379801b479df12052136abb73f09ed0` |
+| M8 Atelier Performance Edition | `fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd` |
+
+### Install and check
+
+1. Safely eject the Atelier card. Insert it with the camera off, secure the bottom cover, then switch on. Wait at least three seconds for the update prompt. The version can still read **2.014**. If the prompt is missing or a battery warning appears, stop before starting the update and recheck the card and battery.
+2. Confirm the firmware update on the camera. **Leave the power switch, battery and SD card alone until the camera asks you to restart.** Leica quotes about three minutes for a stock update. The progress bar may pause. Follow the display, even if it takes longer.
+3. When prompted, switch off and back on. In shooting mode, press **INFO** for Film presets or **INFO three times** for Camera stats. Look for **2.014 Atelier**. Check a single JPG Fine exposure and playback before using Quick RAW. Wait for card activity to finish before switching off or changing cards.
+
+**Returning to stock.** If the camera can still start its updater, repeat the installation with the separate, verified Stock card. If it cannot start the updater, SD rollback may be unavailable. Contact a camera service specialist.
+
+The SD procedure follows [Leica’s M8 firmware instructions](https://leica-camera.com/sites/default/files/Instruction%20Firmware%20Update%20M8_M9_MM_ME_en.pdf). The filename and rollback details come from the [M8 community’s installation and recovery notes](https://github.com/gasdevmco/leica-m8-firmware/tree/8e936322b887aa4c4e8eff505f54ee43b5feb1ad#flash-it). Leica’s instructions cover its own firmware.
 
 ## Build from source
 

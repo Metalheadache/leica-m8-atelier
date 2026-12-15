@@ -15,3 +15,22 @@ __pycache__/
 *.zip
 *.bin
 *.o
+
+# Private configuration, signing material and camera exports
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.log
+*.bak
+*.sqlite*
+*.html
+*.png
+!docs/images/*.png
+*.[Jj][Pp][Ee][Gg]
+*.[Tt][Ii][Ff]
+*.[Tt][Ii][Ff][Ff]
+*.[Xx][Mm][Pp]
