@@ -6,6 +6,9 @@ Atelier puts four JPEG looks on the INFO button. The colour presets add a subtle
 
 [Download firmware](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1) · [Flash the M8](#how-to-flash-your-leica-m8) · [Compare the presets](#film-presets) · [Camera controls](#camera-controls) · [Performance and JPEG quality](#performance-and-jpeg-quality) · [Build and test](docs/BUILD.md) · [Credits](#credits-and-licences)
 
+> [!NOTE]
+> **Verified on a physical Leica M8.** The maintainer installed [Performance Edition v2.014-atelier.1](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1) on one M8 running stock Leica firmware **2.014**. The update completed successfully. The camera started normally, the SD card worked without issues and all functions worked as expected.
+
 | Film presets | Auto white balance | Quick RAW |
 |:---:|:---:|:---:|
 | ![Film menu with Portrait 160 highlighted and RAW next armed](docs/images/film.png) | ![Auto WB menu with Atelier Natural highlighted and Remembered enabled](docs/images/awb.png) | ![JPG Fine plus RAW confirmation for the next shot](docs/images/quick-raw.png) |
@@ -13,7 +16,7 @@ Atelier puts four JPEG looks on the INFO button. The colour presets add a subtle
 *Emulated 320 × 240 screens from the Performance Edition.*
 
 > [!WARNING]
-> This unofficial build has been tested in emulation only. A failed boot can prevent recovery from an SD card and require service. [Read the flashing instructions](#how-to-flash-your-leica-m8) before installing.
+> This is unofficial firmware. A failed boot can prevent recovery from an SD card and require service. [Read the flashing instructions](#how-to-flash-your-leica-m8) before installing.
 
 ## Film presets
 
@@ -66,7 +69,7 @@ The ARM emulator ran the original and revised routines with the same inputs. The
 | First bulk transfer | 2,146,304 B | 536,576 B | 75% smaller |
 | Total writes for the RAW stream | 11 | 12 | 1 extra write |
 
-All three stream sizes matched the input byte for byte at four service intervals. The CPU and SD clocks are unchanged. **Boot time and total write time on a camera have not been measured.**
+All three stream sizes matched the input byte for byte at four service intervals. The CPU and SD clocks are unchanged. The camera test confirmed normal startup and SD card operation. The figures above come from emulation. No on-camera boot or write times were reported.
 
 ### Fine JPEG compression
 
@@ -84,7 +87,7 @@ The higher setting preserved more luminance detail in all four simulations and p
 ## How to flash your Leica M8
 
 > [!CAUTION]
-> **Leica M8 · 2.014 only.** This unofficial build changes startup, settings and image processing. It has passed emulator tests only. A failed boot can disable SD recovery and require service. If you cannot accept that risk, keep the stock firmware.
+> **Leica M8 · 2.014 only.** This unofficial build changes startup, settings and image processing. A failed boot can disable SD recovery and require service. If you cannot accept that risk, keep the stock firmware.
 
 ### Prepare the update
 
