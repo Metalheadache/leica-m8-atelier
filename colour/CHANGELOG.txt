@@ -1,0 +1,17 @@
+M8 Atelier, 15 December 2026
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+CC BY-SA 4.0. See SPEKTRAFILM_LICENSE.txt.
+Modified by M8 Atelier. Portra 160 with Portra Endura and Vision3 500T with 2383
+were sampled in deterministic LUT mode. The desktop cubes use sRGB encoding
+on scene input and display output. The camera fits adapt tone and colour for
+the M8's fixed JPEG architecture. No Leica firmware is part of these profiles.
+
+Tungsten 800 revision, 15 December 2026
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+CC BY-SA 4.0. See SPEKTRAFILM_LICENSE.txt.
+Modified by M8 Atelier. Vision3 500T with Kodak Endura Premier sampled in
+deterministic LUT mode (tungsten.cube). The camera colour fit (tungsten.json)
+uses a 70% print target with gently cooler chromatic shadows. The desktop
+halation pass is separate from the LUT and from the firmware.

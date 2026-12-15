@@ -1,0 +1,11 @@
+numpy==1.26.4
+# Preview and synthetic fixtures
+rawpy==0.25.1
+Pillow==11.3.0
+# ARM emulation
+unicorn==2.1.4
+# Stock-style 8-bit DNG preview test
+tifffile==2025.6.11
+# Optional spectral fitting and CIEDE2000 validation
+scipy==1.14.1
+scikit-image==0.25.2

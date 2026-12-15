@@ -1,0 +1,17 @@
+.local/
+.venv/
+build/
+samples/
+__pycache__/
+*.py[cod]
+*.[Uu][Pp][Dd]
+*.[Rr][Aa][Ww]
+*.[Dd][Nn][Gg]
+*.[Bb][Ii][Aa]
+*.[Jj][Pp][Gg]
+*.jpeg
+*.tif
+*.tiff
+*.zip
+*.bin
+*.o
