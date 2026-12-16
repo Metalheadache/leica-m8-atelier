@@ -28,8 +28,8 @@ code,pre { overflow-wrap:anywhere; white-space:pre-wrap; font-size:.87rem }
 <main>
 <header>Leica M8 &nbsp; / &nbsp; 2.014</header>
 <h1>M8 Atelier</h1>
-<p>Performance Edition · Offline firmware patcher</p>
-<p><strong>Verified on a physical Leica M8.</strong> The maintainer updated one camera from stock firmware 2.014. The update succeeded, the camera started normally and the SD card and all camera functions worked as expected.</p>
+<p>Performance Edition · v2.014-atelier.2 · Offline firmware patcher</p>
+<p><strong>Prerelease for the Leica M8.</strong> All 98 LCD states matched the design in emulation. Only the previous release, v2.014-atelier.1, has been tested on a physical M8.</p>
 <p class="warn"><strong>Unofficial firmware.</strong> A failed boot can prevent SD recovery and require service. Back up your settings and keep a separate stock recovery card. Read the flashing guide before installing.</p>
 <section>
 <label for="file">Choose the unmodified Leica 2.014 update</label>
@@ -86,7 +86,7 @@ input.addEventListener('change', async () => {
       save.hidden = false;
       statusLine.textContent = 'Original and patched files verified. Save the update separately from the original.';
     } else {
-      statusLine.textContent = 'Verified Atelier Performance Edition. ' +
+      statusLine.textContent = 'Verified Atelier Performance Edition v2.014-atelier.2. ' +
         (file.name === 'M8-2_014.UPD' ? 'The filename matches.' : 'Rename the card copy to M8-2_014.UPD.');
     }
   } catch (err) {

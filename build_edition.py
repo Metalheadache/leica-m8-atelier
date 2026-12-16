@@ -12,7 +12,7 @@ def main():
     sources.prepare(fetch=True)
     import atelier
     import film_page
-    import edition
+    import atelier_ui
 
     def run(script, *args):
         subprocess.run([sys.executable, str(sources.ROOT / script), *args], check=True)
@@ -25,10 +25,10 @@ def main():
             options.append("--verify")
         run(script, *options)
 
-    for script in ("awb_build.py", "trix_fix.py", "edition.py"):
+    for script in ("awb_build.py", "trix_fix.py", "edition.py", "atelier_ui.py"):
         run(script)
-    print("Verified Performance Edition:", edition.OUTPUT)
-    print(edition.HARDWARE_STATUS)
+    print("Verified Performance Edition:", atelier_ui.OUTPUT)
+    print(atelier_ui.STATUS)
 
 
 if __name__ == "__main__":

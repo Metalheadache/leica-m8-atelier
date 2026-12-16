@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from skimage.color import deltaE_ciede2000, rgb2lab
 
-import edition
+import atelier_ui
 import preview
 
 FRAMES = ("04", "11")
@@ -18,7 +18,7 @@ def main():
     parser.add_argument("folder", type=Path, help="Directory containing leica_m82_04.dng and leica_m82_11.dng")
     parser.add_argument("--out", type=Path, default=Path("build/comparison"))
     args = parser.parse_args()
-    data = edition.verify()
+    data = atelier_ui.verify()
     args.out.mkdir(parents=True, exist_ok=True)
     for number in FRAMES:
         frame = preview.read_frame(args.folder / f"leica_m82_{number}.dng")

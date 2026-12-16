@@ -21,7 +21,7 @@ def main():
     group.add_argument('--edition', action='store_true')
     args = ap.parse_args()
     if args.edition:
-        from edition import verify
+        from atelier_ui import verify
         image = verify()
     elif args.trix:
         from trix_fix import verify

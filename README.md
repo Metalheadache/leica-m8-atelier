@@ -4,16 +4,24 @@
 
 Atelier puts four JPEG looks on the INFO button. The colour presets add a subtle film character while keeping the M8’s distinctive CCD colour. Leica Classic preserves the original sRGB rendering, and Tri-X 400 gives you a dedicated black-and-white option.
 
-[Download firmware](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1) · [Flash the M8](#how-to-flash-your-leica-m8) · [Compare the presets](#film-presets) · [Camera controls](#camera-controls) · [Performance and JPEG quality](#performance-and-jpeg-quality) · [Build and test](docs/BUILD.md) · [Credits](#credits-and-licences)
+[Download the UI prerelease](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.2) · [Flash the M8](#how-to-flash-your-leica-m8) · [Compare the presets](#film-presets) · [Camera controls](#camera-controls) · [Performance and JPEG quality](#performance-and-jpeg-quality) · [Build and test](docs/BUILD.md) · [Credits](#credits-and-licences)
 
-> [!NOTE]
-> **Verified on a physical Leica M8.** The maintainer installed [Performance Edition v2.014-atelier.1](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1) on one M8 running stock Leica firmware **2.014**. The update completed successfully. The camera started normally, the SD card worked without issues and all functions worked as expected.
+## Performance Edition · Redesigned LCD
+
+**[v2.014-atelier.2](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.2) is a prerelease.** All 98 display states matched the design at 320 × 240 in the ARM emulator. This revision has not been tested on a physical camera.
+
+The light bar follows the dial. A small square marks the active choice, so you can browse without losing sight of the film or white balance in use. In the first screen, Leica Classic is active, Portrait 160 is highlighted and the next shot will also save a RAW file.
 
 | Film presets | Auto white balance | Quick RAW |
 |:---:|:---:|:---:|
-| ![Film menu with Portrait 160 highlighted and RAW next armed](docs/images/film.png) | ![Auto WB menu with Atelier Natural highlighted and Remembered enabled](docs/images/awb.png) | ![JPG Fine plus RAW confirmation for the next shot](docs/images/quick-raw.png) |
+| ![Film menu with Classic active, Portrait 160 highlighted and RAW next armed](docs/images/film.png) | ![Auto WB with Leica Original active and Atelier Natural highlighted](docs/images/awb.png) | ![One-shot JPG Fine plus RAW confirmation and MENU cancellation hint](docs/images/quick-raw.png) |
+| **Exposure compensation** | **ISO** | **Camera stats** |
+| ![Exposure scale set to minus two thirds of a stop](docs/images/exposure.png) | ![ISO selector with 640 highlighted](docs/images/iso.png) | ![Camera statistics with sample values and a four-segment battery gauge](docs/images/stats.png) |
 
-*Emulated 320 × 240 screens from the Performance Edition.*
+*Emulator captures from v2.014-atelier.2. The camera statistics use example values.*
+
+> [!NOTE]
+> **[v2.014-atelier.1](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1) is the hardware-tested release.** The maintainer installed it on one Leica M8 running stock 2.014 and confirmed normal startup, SD card operation and camera functions. The redesigned release keeps the same controls, capture settings and image processing.
 
 > [!WARNING]
 > This is unofficial firmware. A failed boot can prevent recovery from an SD card and require service. [Read the flashing instructions](#how-to-flash-your-leica-m8) before installing.
@@ -48,13 +56,9 @@ The numbers in the names describe the inspiration. Picking a film leaves ISO and
 | **Up × 2** from JPG Fine, shutter released | Arm **Quick RAW** for one capture. Press **MENU** during the prompt to cancel. The saved compression setting stays on JPG Fine. |
 | **Rear dial** | Open exposure compensation and adjust in thirds of a stop. Up or Down switches between EV and ISO. **SET** closes the display. |
 
-<img align="right" width="240" src="docs/images/stats.png" alt="Emulated camera statistics with example values">
-
 **Auto WB** applies only when white balance is set to Auto. Natural gives more weight to the camera’s colour groups when the evidence is strong. Ambient retains more of the warmth of artificial light. Leica Original uses the stock gain calculation. The preference is global. **Remembered** means the next normal settings save can store it. **Until restart** means it stays in memory for that session.
 
 **14-bit capture** pairs a review JPEG with a DNG stored under the camera’s `.RAW` suffix. Choose JPG Fine + RAW for every frame or use Quick RAW for one capture. Each RAW adds **21,049,052 bytes** before the JPEG. The one-shot request clears on capture or restart. Long exposures can also produce a dark frame.
-
-<br clear="right">
 
 ## Performance and JPEG quality
 
@@ -69,7 +73,7 @@ The ARM emulator ran the original and revised routines with the same inputs. The
 | First bulk transfer | 2,146,304 B | 536,576 B | 75% smaller |
 | Total writes for the RAW stream | 11 | 12 | 1 extra write |
 
-All three stream sizes matched the input byte for byte at four service intervals. The CPU and SD clocks are unchanged. The camera test confirmed normal startup and SD card operation. The figures above come from emulation. No on-camera boot or write times were reported.
+All three stream sizes matched the input byte for byte at four service intervals. The CPU and SD clocks are unchanged. The v2.014-atelier.1 camera test confirmed normal startup and SD card operation. The figures above come from emulation. No on-camera boot or write times were reported.
 
 ### Fine JPEG compression
 
@@ -91,24 +95,26 @@ The higher setting preserved more luminance detail in all four simulations and p
 
 ### Prepare the update
 
+These downloads and checksums are for the redesigned **v2.014-atelier.2 prerelease**. For the earlier hardware-tested build, use the [v2.014-atelier.1 files and checksums](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1). Both versions use the same filename.
+
 1. **Back up your photographs and record your settings.** Formatting erases the card. The update can reset user profiles, settings and file numbering. Fully charge the battery.
 2. **Prepare a recovery card first.** Format a spare SD card in the camera. With the camera off, use a card reader to put the unmodified Leica 2.014 update at the top level of the card as `M8-2_014.UPD`. Label this card **Stock** and set it aside.
-3. **[Download M8-2_014.UPD](https://github.com/Metalheadache/leica-m8-atelier/releases/download/v2.014-atelier.1/M8-2_014.UPD)** from the [Performance Edition release](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1). Save it in a separate empty folder. This is the complete flashable file. It needs no extraction, patching or compilation. Keep your stock update separate.
+3. **[Download M8-2_014.UPD](https://github.com/Metalheadache/leica-m8-atelier/releases/download/v2.014-atelier.2/M8-2_014.UPD)** from the [Performance Edition release](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.2). Save it in a separate empty folder. This is the complete flashable file. It needs no extraction, patching or compilation. Keep your stock update separate.
 4. **Prepare a second SD card for Atelier.** Format it in the camera, switch off, and use a card reader to copy only the finished `M8-2_014.UPD` to the root of the card, outside DCIM. Do not copy the HTML file or a source archive to the card.
-5. **Check the card copy.** Compare its SHA-256 with the Atelier value below. Alternatively, download and open the [offline verifier and patcher](https://github.com/Metalheadache/leica-m8-atelier/releases/download/v2.014-atelier.1/M8-Atelier-2.014.html) in a browser and select the file on the card. It must report **Verified Atelier Performance Edition** and confirm the filename. Stop if verification fails. The file is 5,017,486 bytes. Both the stock and modified files use the same name and size, so check the SHA-256 to tell them apart.
+5. **Check the card copy.** Compare its SHA-256 with the Atelier value below. Alternatively, download and open the [offline verifier and patcher](https://github.com/Metalheadache/leica-m8-atelier/releases/download/v2.014-atelier.2/M8-Atelier-2.014.html) in a browser and select the file on the card. It must report **Verified Atelier Performance Edition** and confirm the filename. Stop if verification fails. The file is 5,017,486 bytes. Both the stock and modified files use the same name and size, so check the SHA-256 to tell them apart.
 
 | File | SHA-256 |
 |:--|:--|
 | Original Leica 2.014 | `99f5254847a92c68086f37b1a4140c359379801b479df12052136abb73f09ed0` |
-| M8 Atelier Performance Edition | `fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd` |
+| M8 Atelier v2.014-atelier.2 | `4395f65e9f9e822c957471533c17d26d54d4c9ab4561201711a11e469267346c` |
 
-**Optional alternatives.** The offline patcher can also create the same update from an original Leica 2.014 file without uploading it. Save the result separately from your stock copy. You can also [build from source](docs/BUILD.md). The [release checksums](https://github.com/Metalheadache/leica-m8-atelier/releases/download/v2.014-atelier.1/SHA256SUMS.txt) cover the flashable file and the offline tool.
+**Optional alternatives.** The offline patcher can also create the same update from an original Leica 2.014 file without uploading it. Save the result separately from your stock copy. You can also [build from source](docs/BUILD.md). The [release checksums](https://github.com/Metalheadache/leica-m8-atelier/releases/download/v2.014-atelier.2/SHA256SUMS.txt) cover the flashable file and the offline tool.
 
 ### Install and check
 
 1. Safely eject the Atelier card. Insert it with the camera off, secure the bottom cover, then switch on. Wait at least three seconds for the update prompt. The version can still read **2.014**. If the prompt is missing or a battery warning appears, stop before starting the update and recheck the card and battery.
 2. Confirm the firmware update on the camera. **Leave the power switch, battery and SD card alone until the camera asks you to restart.** Leica quotes about three minutes for a stock update. The progress bar may pause. Follow the display, even if it takes longer.
-3. When prompted, switch off and back on. In shooting mode, press **INFO** for Film presets or **INFO three times** for Camera stats. Look for **2.014 Atelier**. Check a single JPG Fine exposure and playback before using Quick RAW. Wait for card activity to finish before switching off or changing cards.
+3. When prompted, switch off and back on. In shooting mode, press **INFO** for Film presets or **INFO three times** for Camera stats. On the redesigned Film page, look for the light selection bar and square marker. Both releases display **2.014 Atelier** in Camera stats. Check a single JPG Fine exposure and playback before using Quick RAW. Wait for card activity to finish before switching off or changing cards.
 
 **Returning to stock.** If the camera can still start its updater, repeat the installation with the separate, verified Stock card. If it cannot start the updater, SD rollback may be unavailable. Contact a camera service specialist.
 

@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 import rawpy
 import preview
-import edition
+import atelier_ui
 
 def compare(path,data):
     with rawpy.imread(str(path)) as raw:
@@ -30,6 +30,6 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="+", type=Path, help="M8 DNG samples")
     args = parser.parse_args()
-    data = edition.verify()
+    data = atelier_ui.verify()
     for path in args.files:
         compare(path, data)

@@ -24,15 +24,20 @@ python build_edition.py
 | File | SHA-256 |
 |:--|:--|
 | Input · `.local/m8-2_014.upd` | `99f5254847a92c68086f37b1a4140c359379801b479df12052136abb73f09ed0` |
-| Final · `build/M8-Atelier-2_014-performance.upd` | `fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd` |
+| Base · `build/M8-Atelier-2_014-performance.upd` | `fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd` |
+| Final · `build/M8-Atelier-2_014-performance-2.upd` | `4395f65e9f9e822c957471533c17d26d54d4c9ab4561201711a11e469267346c` |
 
 The final file is 5,017,486 bytes. Each stage writes a JSON manifest next to its output. Running the same command again verifies existing files. The intermediate colour, Film, WB and Tri-X images are build dependencies. Only the final image combines the features shown in the README. Keep firmware files out of version control.
 
-**Hardware verification.** The maintainer successfully updated one physical Leica M8 from stock 2.014 to [Performance Edition v2.014-atelier.1](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1). Startup, SD card operation and all camera functions worked as expected. No on-camera boot or write times were reported. A camera that fails to start may require service. See the [upstream recovery notes](https://github.com/gasdevmco/leica-m8-firmware/tree/8e936322b887aa4c4e8eff505f54ee43b5feb1ad#safety-and-recovery).
+**v2.014-atelier.2 is a prerelease tested in emulation.** The physical camera report applies to the previous build. The maintainer successfully updated one physical Leica M8 from stock 2.014 to [Performance Edition v2.014-atelier.1](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1). Startup, SD card operation and all camera functions worked as expected. No on-camera boot or write times were reported. A camera that fails to start may require service. See the [upstream recovery notes](https://github.com/gasdevmco/leica-m8-firmware/tree/8e936322b887aa4c4e8eff505f54ee43b5feb1ad#safety-and-recovery).
 
 ## Reproduce the offline release
 
-Run `python make_release.py` after the build. If you have an older patcher, move it out of `build/release/` first. The packager checks existing files and refuses to overwrite them. [The packager](../make_release.py) verifies both firmware hashes and writes `build/release/M8-Atelier-2.014.html`. It records the 29,941 differences as offsets and XOR masks, with the [browser code](../packaging/patcher.template) and licence notices. The patcher runs offline. It checks SHA-256 before and after applying the changes and can verify the copy on the card. The result is identical to the final image in the table above.
+Run `python make_release.py` after the build. The [packager](../make_release.py) verifies both firmware hashes and writes three files to `build/release/v2.014-atelier.2/`. It checks existing files and refuses to overwrite different contents.
+
+- `M8-2_014.UPD` is the final image under the filename expected by the camera.
+- `M8-Atelier-2.014.html` is the offline patcher and verifier. It stores the 30,130 differences from stock as offsets and XOR masks, with the [browser code](../packaging/patcher.template) and licence notices. It checks SHA-256 before and after patching and can verify the card copy.
+- `SHA256SUMS.txt` covers both downloads. The previous release uses the same filenames, so keep the releases in separate directories.
 
 See [How to flash your Leica M8](../README.md#how-to-flash-your-leica-m8) for preparation, installation and rollback.
 
@@ -80,10 +85,17 @@ Generate synthetic sensor and EXIF fixtures once after the build. The generator 
 python synthetic.py
 python -m unittest
 python check_capture.py --edition
-python screens.py
+python verify_ui.py
+python screens.py --all
 ```
 
-The full suite passed **52 tests** with the Blackfin tools installed. Without the simulator, the two BF561 table selection tests are skipped. [screens.py](../screens.py) drives the assembled controls with simulated keys and writes four LCD images to `build/screens/`. The statistics screen uses example values.
+The full suite passed **52 tests** with the Blackfin tools installed. Without the simulator, the two BF561 table selection tests are skipped.
+
+### Redesigned LCD
+
+The [UI compiler](../atelier_ui.py) groups [shared drawing instructions](../ui/screens.json) into visibility masks for the six [ARM paint callbacks](../atelier_ui.s). It verifies the base image, the target memory ranges and the final digest. Only display code and data change. The 98 RGB hashes come from the design references. The rendering code uses the native fonts and draws the shot count, temperature and lens code from the body data.
+
+[verify_ui.py](../verify_ui.py) runs the Performance Edition regression checks against the final release image and tests changing body readings, key navigation and dial switching. All 15 checks passed with the Blackfin tools installed. [screens.py](../screens.py) renders the six README examples by default. With `--all` it checks all 98 states at 320 × 240 against the reference RGB hashes. The output directory is `build/screens/v2.014-atelier.2/`. The statistics screen uses example values.
 
 For the full DSP checks, set `BFIN_TOOLS` to an absolute directory containing GNU Blackfin `as-new`, `objcopy` and `run` for the `bfin-elf` target before running the suite. The reference run used binutils 2.44 and the GDB 16.3 BF561 simulator with signed 32-bit sign extension in `sim/bfin/bfin-sim.c`. The simulator’s `SIGNEXTEND(v, n)` expression was `((bs32)((bu32)(v) << (32 - (n))) >> (32 - (n)))`. The firmware builder uses [the hash-checked gain routine](../colour/awb_gain.hex) and does not require those tools.
 
