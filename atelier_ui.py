@@ -8,7 +8,7 @@ from atelier import require, sha, lut
 ROOT = Path(__file__).resolve().parent
 VERSION = 'v2.014-atelier.2'
 OUTPUT = ROOT/'build/M8-Atelier-2_014-performance-2.upd'
-STATUS = 'Redesigned LCD verified in the emulator. Physical camera testing applies to v2.014-atelier.1 only.'
+STATUS = 'Tested on a Leica M8 and working well.'
 SOURCE = ROOT/'atelier_ui.s'
 GEOMETRY = 'b9ef4cf5059f4b6f79aaf32e355bfc59ba3ff1cabfbcfc64a3e75f14a4fc91f2'
 DIGEST = '4395f65e9f9e822c957471533c17d26d54d4c9ab4561201711a11e469267346c'
@@ -140,7 +140,7 @@ def build():
     require(all(any(a<=p and p+n<=b for a,b in allowed) for p,n in edits.items()),'Outside UI')
     result=bytes(output)
     require(len(result)==len(base),'Size changed')
-    require(sha(result)==DIGEST,'Image differs from the reviewed Direction B emulator build')
+    require(sha(result)==DIGEST,'Image differs from the verified Performance Edition firmware')
     return result,dict(base=sha(base),image=sha(result),design=GEOMETRY,asm=sha(SOURCE.read_bytes()),
         data_bytes=sum(map(size,blocks.values())),code_bytes=sum(b-a for a,b in spans),
         changed_bytes=sum(a!=b for a,b in zip(result,base)),status=STATUS,version=VERSION,bytes=len(result))

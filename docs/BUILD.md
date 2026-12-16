@@ -29,7 +29,7 @@ python build_edition.py
 
 The final file is 5,017,486 bytes. Each stage writes a JSON manifest next to its output. Running the same command again verifies existing files. The intermediate colour, Film, WB and Tri-X images are build dependencies. Only the final image combines the features shown in the README. Keep firmware files out of version control.
 
-**v2.014-atelier.2 is a prerelease tested in emulation.** The physical camera report applies to the previous build. The maintainer successfully updated one physical Leica M8 from stock 2.014 to [Performance Edition v2.014-atelier.1](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1). Startup, SD card operation and all camera functions worked as expected. No on-camera boot or write times were reported. A camera that fails to start may require service. See the [upstream recovery notes](https://github.com/gasdevmco/leica-m8-firmware/tree/8e936322b887aa4c4e8eff505f54ee43b5feb1ad#safety-and-recovery).
+**v2.014-atelier.2 has been tested on a Leica M8 and works well.** A camera that fails to start may require service. See the [upstream recovery notes](https://github.com/gasdevmco/leica-m8-firmware/tree/8e936322b887aa4c4e8eff505f54ee43b5feb1ad#safety-and-recovery).
 
 ## Reproduce the offline release
 

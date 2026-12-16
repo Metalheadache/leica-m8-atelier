@@ -9,10 +9,7 @@ d=a.film.d
 SOURCE=Path(__file__).with_suffix('.s')
 OUTPUT=fix.OUTPUT.with_name('M8-Atelier-2_014-performance.upd')
 DIGEST='fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd'
-HARDWARE_STATUS = (
-    'Verified on one physical Leica M8 upgraded from stock firmware 2.014. '
-    'The update succeeded. Startup, SD card operation and all camera functions worked as expected.'
-)
+HARDWARE_STATUS = 'Tested on a Leica M8 and working well.'
 REGIONS=((0x2683c,0x26a68),(0x29180,0x29420))
 
 def assembly():

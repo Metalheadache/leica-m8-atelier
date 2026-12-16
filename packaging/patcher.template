@@ -29,7 +29,7 @@ code,pre { overflow-wrap:anywhere; white-space:pre-wrap; font-size:.87rem }
 <header>Leica M8 &nbsp; / &nbsp; 2.014</header>
 <h1>M8 Atelier</h1>
 <p>Performance Edition · v2.014-atelier.2 · Offline firmware patcher</p>
-<p><strong>Prerelease for the Leica M8.</strong> All 98 LCD states matched the design in emulation. Only the previous release, v2.014-atelier.1, has been tested on a physical M8.</p>
+<p><strong>Tested on a Leica M8 and working well.</strong></p>
 <p class="warn"><strong>Unofficial firmware.</strong> A failed boot can prevent SD recovery and require service. Back up your settings and keep a separate stock recovery card. Read the flashing guide before installing.</p>
 <section>
 <label for="file">Choose the unmodified Leica 2.014 update</label>

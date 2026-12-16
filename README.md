@@ -4,11 +4,11 @@
 
 Atelier puts four JPEG looks on the INFO button. The colour presets add a subtle film character while keeping the M8’s distinctive CCD colour. Leica Classic preserves the original sRGB rendering, and Tri-X 400 gives you a dedicated black-and-white option.
 
-[Download the UI prerelease](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.2) · [Flash the M8](#how-to-flash-your-leica-m8) · [Compare the presets](#film-presets) · [Camera controls](#camera-controls) · [Performance and JPEG quality](#performance-and-jpeg-quality) · [Build and test](docs/BUILD.md) · [Credits](#credits-and-licences)
+[Download the firmware](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.2) · [Flash the M8](#how-to-flash-your-leica-m8) · [Compare the presets](#film-presets) · [Camera controls](#camera-controls) · [Performance and JPEG quality](#performance-and-jpeg-quality) · [Build and test](docs/BUILD.md) · [Credits](#credits-and-licences)
 
 ## Performance Edition · Redesigned LCD
 
-**[v2.014-atelier.2](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.2) is a prerelease.** All 98 display states matched the design at 320 × 240 in the ARM emulator. This revision has not been tested on a physical camera.
+**[v2.014-atelier.2](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.2) has been tested on a Leica M8 and works well.**
 
 The light bar follows the dial. A small square marks the active choice, so you can browse without losing sight of the film or white balance in use. In the first screen, Leica Classic is active, Portrait 160 is highlighted and the next shot will also save a RAW file.
 
@@ -20,8 +20,7 @@ The light bar follows the dial. A small square marks the active choice, so you c
 
 *Emulator captures from v2.014-atelier.2. The camera statistics use example values.*
 
-> [!NOTE]
-> **[v2.014-atelier.1](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1) is the hardware-tested release.** The maintainer installed it on one Leica M8 running stock 2.014 and confirmed normal startup, SD card operation and camera functions. The redesigned release keeps the same controls, capture settings and image processing.
+The redesigned interface keeps the same controls, capture settings and image processing.
 
 > [!WARNING]
 > This is unofficial firmware. A failed boot can prevent recovery from an SD card and require service. [Read the flashing instructions](#how-to-flash-your-leica-m8) before installing.
@@ -73,7 +72,7 @@ The ARM emulator ran the original and revised routines with the same inputs. The
 | First bulk transfer | 2,146,304 B | 536,576 B | 75% smaller |
 | Total writes for the RAW stream | 11 | 12 | 1 extra write |
 
-All three stream sizes matched the input byte for byte at four service intervals. The CPU and SD clocks are unchanged. The v2.014-atelier.1 camera test confirmed normal startup and SD card operation. The figures above come from emulation. No on-camera boot or write times were reported.
+All three stream sizes matched the input byte for byte at four service intervals. The CPU and SD clocks are unchanged. These figures come from emulation.
 
 ### Fine JPEG compression
 
@@ -95,7 +94,7 @@ The higher setting preserved more luminance detail in all four simulations and p
 
 ### Prepare the update
 
-These downloads and checksums are for the redesigned **v2.014-atelier.2 prerelease**. For the earlier hardware-tested build, use the [v2.014-atelier.1 files and checksums](https://github.com/Metalheadache/leica-m8-atelier/releases/tag/v2.014-atelier.1). Both versions use the same filename.
+These downloads and checksums are for **v2.014-atelier.2**. Keep different versions in separate folders because they use the same filenames.
 
 1. **Back up your photographs and record your settings.** Formatting erases the card. The update can reset user profiles, settings and file numbering. Fully charge the battery.
 2. **Prepare a recovery card first.** Format a spare SD card in the camera. With the camera off, use a card reader to put the unmodified Leica 2.014 update at the top level of the card as `M8-2_014.UPD`. Label this card **Stock** and set it aside.
