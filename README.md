@@ -121,6 +121,8 @@ The SD procedure follows [Leica’s M8 firmware instructions](https://leica-came
 
 ## Build from source
 
+The [scripts/](scripts/) folder contains the Python tools and tests. The [src/](src/) folder contains the assembly and C sources.
+
 Use Python 3.11, Git and Clang with ARMv5TE support. Place the original Leica 2.014 update at `.local/m8-2_014.upd`. Activate a fresh Python environment and run these commands from the repository root.
 
 ```sh

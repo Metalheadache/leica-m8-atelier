@@ -1,6 +1,6 @@
 """Build Performance Edition 2 with six redesigned LCD screens."""
 import json
-from sources import ROOT
+from sources import ROOT, SRC
 from struct import pack, unpack_from
 import edition
 from atelier import require, sha, lut
@@ -8,7 +8,7 @@ from atelier import require, sha, lut
 VERSION = 'v2.014-atelier.2'
 OUTPUT = ROOT/'build/M8-Atelier-2_014-performance-2.upd'
 STATUS = 'Tested on a Leica M8 and working well.'
-SOURCE = ROOT/'atelier_ui.s'
+SOURCE = SRC/'atelier_ui.s'
 GEOMETRY = 'b9ef4cf5059f4b6f79aaf32e355bfc59ba3ff1cabfbcfc64a3e75f14a4fc91f2'
 DIGEST = '4395f65e9f9e822c957471533c17d26d54d4c9ab4561201711a11e469267346c'
 PALETTE = ['#000000','#202420','#383c38','#888c88','#b8bcb8','#f8fcf8','#d8dcd8','#404440','#e00410']

@@ -2,7 +2,7 @@
 import json
 import tempfile
 from pathlib import Path
-from sources import ROOT
+from sources import ROOT, SRC
 import film_page as film
 from atelier import INTERMEDIATE_STATUS, require, sha, lut
 import m8_asm
@@ -36,7 +36,7 @@ def arm():
     src=film.SOURCE.read_text()
     require(src.count('beq     show_stats')==1 and src.count('INFO Stats')==3,'Unexpected UI source')
     src=src.replace('beq     show_stats','beq     open_wb').replace('INFO Stats','INFO AWB  ')
-    src+='\n'+(ROOT/'awb_request.s').read_text()+'\n'+(ROOT/'awb_page.s').read_text()
+    src+='\n'+(SRC/'awb_request.s').read_text()+'\n'+(SRC/'awb_page.s').read_text()
     with tempfile.TemporaryDirectory() as tmp:
         f=Path(tmp)/'awb.s'
         f.write_text(src)

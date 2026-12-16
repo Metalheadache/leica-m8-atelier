@@ -1,6 +1,7 @@
 """Run both camera gain routines with the GNU BF561 instruction simulator."""
 import os
 from pathlib import Path
+from sources import SRC
 import random
 import re
 from struct import pack_into
@@ -39,7 +40,7 @@ def execute(tmp, tools, code, cases):
 def assemble(tmp,tools):
     for name in ['awb_sim','awb_gain']:
         obj=tmp/(name+'.o')
-        subprocess.run([tools/'as-new','-mcpu=bf561','-o',obj,a.ROOT/(name+'.s')],check=True)
+        subprocess.run([tools/'as-new','-mcpu=bf561','-o',obj,SRC/(name+'.s')],check=True)
         subprocess.run([tools/'objcopy','-j','.text','-O','binary',obj,tmp/(name+'.bin')],check=True)
     require((tmp/'awb_gain.bin').read_bytes()[0x2b2:0x3da]==a.dsp_code(),'DSP assembly mismatch')
 

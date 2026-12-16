@@ -4,7 +4,7 @@
 
 ## Build the Performance Edition
 
-Use Git, Python 3.11 and Clang with an ARMv5TE target. All Python tools and tests are in [scripts/](../scripts/). Run commands from the repository root. The build uses Python assertions, so leave optimization disabled. The three source dependencies and their commit IDs are listed in [sources.py](../scripts/sources.py). The builder downloads these sources on first use and checks their revisions and working trees on each run.
+Use Git, Python 3.11 and Clang with an ARMv5TE target. The Python tools and tests are in [scripts/](../scripts/). The assembly sources and [JPEG scanner](../src/jpeg_scan.c) are in [src/](../src/). Run commands from the repository root. The build uses Python assertions, so leave optimization disabled. The three source dependencies and their commit IDs are listed in [sources.py](../scripts/sources.py). The builder downloads these sources on first use and checks their revisions and working trees on each run.
 
 If you downloaded a source archive, extract it, open its top-level directory and skip the first two commands.
 
@@ -58,7 +58,7 @@ The camera has two 3 × 3 colour matrices per saturation step and one 2,048-entr
 
 [The table generator](../scripts/film.py) keeps each matrix row neutral at Q13 precision. The two variants agree where green equals blue. The Adobe RGB and ECI RGB slots carry the new looks across saturation and contrast steps. In sRGB, Low saturation produces monochrome. The Medium High contrast curve combines equal parts Tri-X print response and Leica contrast, so this contrast setting also affects sRGB colour. Classic at Standard retains the original tables.
 
-The Auto WB adjustment is independent of film choice. [Natural and Ambient](../awb_gain.s) limit each eligible ratio change to 1/32 before normalization. The preference uses two bytes of inferred padding in the normal settings record. The firmware accepts a blank field or a recognized tag and preserves unknown data by keeping the choice in RAM. Preset, measured and Kelvin white balance bypass the adjustment.
+The Auto WB adjustment is independent of film choice. [Natural and Ambient](../src/awb_gain.s) limit each eligible ratio change to 1/32 before normalization. The preference uses two bytes of inferred padding in the normal settings record. The firmware accepts a blank field or a recognized tag and preserves unknown data by keeping the choice in RAM. Preset, measured and Kelvin white balance bypass the adjustment.
 
 ## Render the comparisons
 
@@ -95,7 +95,7 @@ The full suite passed **52 tests** with the Blackfin tools installed. Without th
 
 ### Redesigned LCD
 
-The [UI compiler](../scripts/atelier_ui.py) groups [shared drawing instructions](../ui/screens.json) into visibility masks for the six [ARM paint callbacks](../atelier_ui.s). It verifies the base image, the target memory ranges and the final digest. Only display code and data change. The 98 RGB hashes come from the design references. The rendering code uses the native fonts and draws the shot count, temperature and lens code from the body data.
+The [UI compiler](../scripts/atelier_ui.py) groups [shared drawing instructions](../ui/screens.json) into visibility masks for the six [ARM paint callbacks](../src/atelier_ui.s). It verifies the base image, the target memory ranges and the final digest. Only display code and data change. The 98 RGB hashes come from the design references. The rendering code uses the native fonts and draws the shot count, temperature and lens code from the body data.
 
 [verify_ui.py](../scripts/verify_ui.py) runs the Performance Edition regression checks against the final release image and tests changing body readings, key navigation and dial switching. All 15 checks passed with the Blackfin tools installed. [screens.py](../scripts/screens.py) renders the six README examples by default. With `--all` it checks all 98 states at 320 × 240 against the reference RGB hashes. The output directory is `build/screens/v2.014-atelier.2/`. The statistics screen uses example values.
 

@@ -3,7 +3,7 @@ import ctypes as ct
 import heapq
 import io
 from pathlib import Path
-from sources import ROOT
+from sources import SRC
 import subprocess
 import sys
 import tempfile
@@ -53,7 +53,7 @@ def design(old,hist):
 
 def load_backend(tmp):
     path=Path(tmp)/'scan.so'
-    subprocess.run(['clang','-O3','-Wall','-Wextra','-shared','-fPIC',ROOT / 'jpeg_scan.c','-o',path],check=True)
+    subprocess.run(['clang','-O3','-Wall','-Wextra','-shared','-fPIC',SRC / 'jpeg_scan.c','-o',path],check=True)
     fn=ct.CDLL(str(path)).transcode
     fn.argtypes=[ct.c_char_p,ct.c_int,ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_void_p,ct.c_void_p,ct.c_int]
     fn.restype=ct.c_int

@@ -5,6 +5,7 @@ import sys
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
+SRC = ROOT / 'src'
 LOCAL = ROOT / '.local'
 PINS = {
     'gasdevmco/leica-m8-firmware': '8e936322b887aa4c4e8eff505f54ee43b5feb1ad',

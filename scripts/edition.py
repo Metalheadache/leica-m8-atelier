@@ -1,12 +1,12 @@
 """Build a pinned M8 Performance Edition from the verified Tri-X repair."""
-from sources import ROOT
+from sources import SRC
 import json
 from struct import pack, unpack_from
 import trix_fix as fix
 from atelier import require,sha,lut
 a=fix.awb
 d=a.film.d
-SOURCE=ROOT / 'edition.s'
+SOURCE=SRC / 'edition.s'
 OUTPUT=fix.OUTPUT.with_name('M8-Atelier-2_014-performance.upd')
 DIGEST='fcf6a46cefb37c3614f9150c647e0802035cb619be7f181a29e7aa1120ce06dd'
 HARDWARE_STATUS = 'Tested on a Leica M8 and working well.'

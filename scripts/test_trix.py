@@ -1,6 +1,7 @@
 """Validate selector, ARM requests and BF561 table selection including the old failure."""
 import os
 from pathlib import Path
+from sources import SRC
 import re
 import struct
 import subprocess
@@ -43,7 +44,7 @@ def dsp(image,requests):
     with tempfile.TemporaryDirectory() as temp:
         def run(*args):
             return subprocess.run(args,cwd=temp,check=True,timeout=15,capture_output=True,text=True)
-        run(tools/'as-new','-mcpu=bf561','-o','probe.o',a.ROOT/'trix_sim.s')
+        run(tools/'as-new','-mcpu=bf561','-o','probe.o',SRC/'trix_sim.s')
         run(tools/'objcopy','-j','.text','-O','binary','probe.o','probe.bin')
         harness=Path(temp,'probe.bin').read_bytes()
         mem[:len(harness)]=harness
