@@ -15,7 +15,7 @@ def main():
     import atelier_ui
 
     def run(script, *args):
-        subprocess.run([sys.executable, str(sources.ROOT / script), *args], check=True)
+        subprocess.run([sys.executable, str(sources.SCRIPTS / script), *args], check=True)
 
     for script, target, options in [
         ("atelier.py", atelier.TUNGSTEN, ["--tungsten"]),

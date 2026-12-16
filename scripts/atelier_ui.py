@@ -1,11 +1,10 @@
 """Build Performance Edition 2 with six redesigned LCD screens."""
 import json
-from pathlib import Path
+from sources import ROOT
 from struct import pack, unpack_from
 import edition
 from atelier import require, sha, lut
 
-ROOT = Path(__file__).resolve().parent
 VERSION = 'v2.014-atelier.2'
 OUTPUT = ROOT/'build/M8-Atelier-2_014-performance-2.upd'
 STATUS = 'Tested on a Leica M8 and working well.'

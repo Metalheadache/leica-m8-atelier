@@ -1,11 +1,10 @@
 """Sample spektrafilm print pipelines in an isolated Python 3.13 environment."""
 import argparse
-from pathlib import Path
+from sources import ROOT
 import subprocess
 import sys
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
 SPK = ROOT / '.local/spektrafilm'
 PIN = '3bb2c2d2801ff68b92019cf1dbcbb133d60832bc'
 STOCKS = {'portrait': ('kodak_portra_160', 'kodak_portra_endura'),

@@ -121,14 +121,15 @@ The SD procedure follows [Leica’s M8 firmware instructions](https://leica-came
 
 ## Build from source
 
-Use Python 3.11, Git and Clang with ARMv5TE support. In a fresh Python environment, place the original update at `.local/m8-2_014.upd` and run the following commands from the repository root.
+Use Python 3.11, Git and Clang with ARMv5TE support. Place the original Leica 2.014 update at `.local/m8-2_014.upd`. Activate a fresh Python environment and run these commands from the repository root.
 
 ```sh
 python -m pip install -r requirements.txt
-python build_edition.py
+python scripts/build_edition.py
+python scripts/make_release.py
 ```
 
-The builder fetches three pinned source repositories, validates the stock image, builds each stage and verifies the final SHA-256. [Build instructions, expected hashes and test commands](docs/BUILD.md).
+The [builder](scripts/build_edition.py) fetches three pinned source repositories, validates the stock image and verifies the final SHA-256. The [packager](scripts/make_release.py) writes the flashable firmware, offline patcher and checksums to `build/release/v2.014-atelier.2/`. [Build instructions, expected hashes and test commands](docs/BUILD.md).
 
 ## Credits and licences
 

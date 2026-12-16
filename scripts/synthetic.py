@@ -1,11 +1,11 @@
 """Make deterministic synthetic shots for the pinned M8 save emulator, never camera data."""
-from pathlib import Path
+from sources import LOCAL
 import sys
 import struct
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent / '.local/leica-m8-firmware'
+ROOT = LOCAL / 'leica-m8-firmware'
 sys.path.insert(0, str(ROOT / 'tools'))
 import m8_wrapdng as wd
 

@@ -1,11 +1,11 @@
 """Isolated writer and JPEG test variants based on the Tri-X repair."""
 import struct
-from pathlib import Path
+from sources import ROOT
 import jpeg_lab as lab
 import trix_fix as fix
 from atelier import require,sha,lut
 
-TABLES=Path(__file__).parent/'colour/m8_huffman.hex'
+TABLES=ROOT/'colour/m8_huffman.hex'
 EARLY_UNIT=0x83000
 NORMAL_UNIT=0x20c000
 

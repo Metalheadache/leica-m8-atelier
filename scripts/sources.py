@@ -3,7 +3,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parent
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = SCRIPTS.parent
 LOCAL = ROOT / '.local'
 PINS = {
     'gasdevmco/leica-m8-firmware': '8e936322b887aa4c4e8eff505f54ee43b5feb1ad',
@@ -22,7 +23,7 @@ def prepare(fetch=False):
             subprocess.run(cmd + ['fetch', '--depth=1', 'https://github.com/' + repo + '.git', pin], check=True)
             subprocess.run(cmd + ['checkout', '-q', '--detach', pin], check=True)
         if not (folder / '.git').is_dir():
-            raise SystemExit(f'Missing {repo}. Run python sources.py')
+            raise SystemExit(f'Missing {repo}. Run python scripts/sources.py')
         head = subprocess.check_output(cmd + ['rev-parse', 'HEAD'], text=True).strip()
         dirty = subprocess.check_output(cmd + ['status', '--porcelain'])
         if head != pin or dirty:

@@ -2,13 +2,13 @@
 import json
 import tempfile
 from pathlib import Path
+from sources import ROOT
 import film_page as film
 from atelier import INTERMEDIATE_STATUS, require, sha, lut
 import m8_asm
 import m8_infotest as info
 import bf_split
 
-ROOT=Path(__file__).resolve().parent
 OUTPUT=film.OUTPUT.with_name('M8-Atelier-2_014-awb.upd')
 CANDIDATE_SHA='b88bf199d9e22a98453a049a2214fb85a3dc70d107b5e7fbe876067411761d91'
 DSP_SHA='8a812448ecd41aae30e8a576b4ae0d644679a9ec176e60636eb9d4e5b62800a0'

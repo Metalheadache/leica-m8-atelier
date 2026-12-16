@@ -1,11 +1,11 @@
 """Colour transforms for the M8. The desktop LUT and camera paths are separate."""
-from pathlib import Path
+from sources import ROOT
 import json
 import numpy as np
 from sample_film import CREDIT, PIN, STOCKS
 from atelier import lut, require, encode, gamma, sha
 
-DIR = Path(__file__).resolve().parent / 'colour'
+DIR = ROOT / 'colour'
 SPACES = {'portrait': 2, 'night': 0}
 FIT = DIR/'fits.json'
 TUNGSTEN_FIT = DIR/'tungsten.json'

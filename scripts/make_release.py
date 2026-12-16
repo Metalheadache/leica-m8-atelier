@@ -2,12 +2,11 @@
 import base64
 import html
 import struct
-from pathlib import Path
+from sources import ROOT
 
 import atelier
 import atelier_ui
 
-ROOT = Path(__file__).resolve().parent
 
 
 def make_patcher(stock, result):

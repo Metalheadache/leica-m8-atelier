@@ -1,5 +1,5 @@
 """Build the M8 Atelier film page from the exact Tungsten image and audited ARM source."""
-from pathlib import Path
+from sources import ROOT
 import argparse
 import json
 import atelier as fw
@@ -8,7 +8,7 @@ import m8_asm
 import m8_dngpatch as d
 import m8_infotest as info
 
-SOURCE = Path(__file__).with_suffix('.s')
+SOURCE = ROOT / 'film_page.s'
 OUTPUT = fw.TUNGSTEN.with_name('M8-Atelier-2_014-film-page.upd')
 TUNGSTEN_SHA = 'b1e5c99490d2c8a39925754c0deb84eb8af34421ddbcee8b079f35559931bd30'
 CANDIDATE_SHA = '38fad2281056f0f79f8c03b21a47fa634af9c484eec3c5807027991135f9190f'
