@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection III · M8 Atelier</title>
+<style>
+*{box-sizing:border-box}body{background:#171716;color:#eeeae2;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0}
+main{max-width:1600px;margin:auto;width:94%;padding:22px 0}
+header,.row,nav,figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header,small,.number{font:11px/1.55 Menlo,monospace;letter-spacing:1.6px;text-transform:uppercase;color:#b2afa9}
+header{border-bottom:1px solid #4a4947;padding-bottom:14px}header b{color:white}
+header b:before{display:inline-block;content:'';width:10px;height:10px;background:#ee4237;border-radius:50%;margin-right:10px}
+h1{font:normal 40px/1.1 Georgia,serif;letter-spacing:-1px;margin:19px 0 10px}h1 i{color:#aaa69f;font-size:.75em}
+button,select{border:1px solid #514f4a;background:#272724;color:inherit;font:inherit;border-radius:4px;padding:9px 13px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#eeeae2}button[aria-pressed=true]{background:#eeeae2;border-color:#eeeae2;color:#171716}
+nav{justify-content:flex-start;gap:6px;margin:11px 0 17px}.number{margin-right:9px;color:inherit}#panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;min-width:0}figcaption{font:21px Georgia,serif;justify-content:start;margin-bottom:10px}
+img{width:100%;display:block;height:auto;max-height:64vh;object-fit:contain;background:#10100f}
+#panels.large{display:block}.large figure{display:none}.large .show{display:block}.large img{max-height:68vh}
+.controls{margin:14px 0 18px;justify-content:flex-start}.controls label{display:flex;align-items:center;gap:8px;max-width:100%}
+#note{font:23px/1.25 Georgia,serif;border-top:1px solid #4a4947;padding:16px 0 6px}
+p{color:#bfb9b1;margin:4px 0 22px;max-width:78ch}footer{font-size:12px;color:#a19e97;border-top:1px solid #4a4947;padding:14px 0}a{color:inherit}code{overflow-wrap:anywhere}
+@media(max-width:780px){.number,h1 i{display:none}main{padding-top:14px}header{font-size:10px}h1{font-size:32px;margin:6px 0}button,select{font-size:14px;padding:7px 9px}nav{gap:5px}#panels{gap:7px}figcaption{font-size:16px}#frame{width:100%}.controls{gap:6px}.controls label{width:100%}#note{font-size:19px}}
+</style>
+<main>
+<header><b>M8 Atelier &nbsp;/&nbsp; 2.014</b>Collection III &nbsp; / &nbsp; JPEG simulator</header>
+<div class="row"><h1>Collection III <i>Five films &amp; Leica Classic</i></h1>
+<select id="frame" aria-label="Choose frame"></select></div>
+<nav aria-label="Choose film for B"></nav>
+<div id="panels"><figure><figcaption><small>A</small><span id="left"></span></figcaption><img id="a"></figure>
+<figure><figcaption><small>B</small><span id="right"></span></figcaption><img id="b"></figure></div>
+<div class="row controls"><label><small>Compare A</small> <select id="ref"></select></label><button id="mode"></button><button id="swap">Flip A / B</button><button id="back" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button></div>
+<div id="note"></div><p id="copy"></p>
+<footer>The six buttons use the Collection III firmware tables. The additional references under Compare A are simulations for comparison only. Every view uses the recorded white balance. Filter use is unknown. Sharpening, noise reduction, shading and JPEG compression are omitted. Film numbers leave ISO unchanged.<br>
+Sample credits · M8.2 frames via <a href="https://www.photographyblog.com/reviews/leica_m82_review">Kevin Carter / Photography Blog</a> · M8 river via <a href="https://rawsamples.ch/index.php/en/leica">RAWSAMPLES.CH</a>. Photos belong to their owners. Private review only.<br>
+Modified colour profiles derived from <a href="https://github.com/andreavolpato/spektrafilm">spektrafilm</a> © 2026 Andrea Volpato, <a href="https://github.com/andreavolpato/spektrafilm/blob/main/SPEKTRAFILM_LICENSE.txt">CC BY-SA 4.0</a> · Monochrome data via <a href="https://github.com/JanLohse/spectral_film_lut">Jan Lohse</a>. Firmware SHA-256 <code id="digest"></code></footer>
+</main>
+<script>
+const {frames,looks,digest}=__COLLECTION__;
+const $=id=>document.getElementById(id),ref=$('ref'),frame=$('frame'),nav=document.querySelector('nav');
+$('digest').textContent=digest;
+const notes=[
+'The original sRGB Standard tables give you a reference for judging light and colour.',
+'Compare the warm brickwork and skin in daylight. This is the same Portrait 160 as Performance Edition.',
+'Compare the sky, foliage and sunlit walls against Portrait 160. Select Chrome 64 or Ektar 100 under Compare A for the other travel studies.',
+'Look for warm window light and cooler shadows. The existing Tungsten 800 recipe is unchanged.',
+'The reference is the previous Tri-X. Check the pale sky and white walls. The first 30% of the linear tone scale stays the same.',
+'Compare with the new Tri-X. The darker 5222 and 2302 print study keeps its weight in the shadows. Look at the roof tiles and the ivy.'];
+const compare=[2,0,1,0,6,4];
+let look=2,solo=matchMedia('(max-width:700px)').matches,side=1;
+frames.forEach((s,i)=>frame.add(new Option(String(i+1).padStart(2,'0')+'　'+s.name,i)));
+const extras=document.createElement('optgroup');extras.label='Studies · preview only';
+looks.forEach(([name],i)=>{
+ if(i>=compare.length){extras.append(new Option(name,i));return}
+ ref.add(new Option(name,i));
+ const b=document.createElement('button'),n=document.createElement('span');n.className='number';n.textContent=String(i).padStart(2,'0');b.append(n,name);
+ b.onclick=()=>{look=i;ref.value=compare[i];side=1;draw()};nav.append(b)
+});
+ref.append(extras);ref.value=compare[look];
+function draw(){
+ const s=frames[frame.selectedIndex];
+ for(let [i,id,title] of [[+ref.value,'a','left'],[look,'b','right']]){
+ const img=$(id);img.src=s.images[i];img.alt=s.name+' · '+looks[i][0];$(title).textContent=looks[i][0];
+ img.parentNode.classList.toggle('show',id===(side?'b':'a'))}
+ [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===look));
+ $('panels').classList.toggle('large',solo);$('mode').textContent=solo?'Side by side':'Single frame';$('swap').hidden=!solo;
+ $('note').textContent=looks[look][1];$('copy').textContent=notes[look];
+}
+$('mode').onclick=()=>{solo=!solo;side=1;draw()};$('swap').onclick=()=>{side=1-side;draw()};
+function step(n){frame.selectedIndex=(frame.selectedIndex+n+frames.length)%frames.length;draw()}
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1);ref.onchange=()=>{if(solo)side=0;draw()};frame.onchange=draw;
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT'&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}})
+draw()
+</script></html>

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>M8 Atelier · Performance Edition</title>
+<title>M8 Atelier · Refined Edition · __VERSION__</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#181818; color:#f4f2ed; font:16px/1.55 system-ui,sans-serif }
@@ -28,8 +28,8 @@ code,pre { overflow-wrap:anywhere; white-space:pre-wrap; font-size:.87rem }
 <main>
 <header>Leica M8 &nbsp; / &nbsp; 2.014</header>
 <h1>M8 Atelier</h1>
-<p>Performance Edition · v2.014-atelier.2 · Offline firmware patcher</p>
-<p><strong>Tested on a Leica M8 and working well.</strong></p>
+<p>Refined Edition · __VERSION__ · Offline firmware patcher</p>
+<p><strong>Tested on a Leica M8 running stock 2.014, including AWB Hold.</strong></p>
 <p class="warn"><strong>Unofficial firmware.</strong> A failed boot can prevent SD recovery and require service. Back up your settings and keep a separate stock recovery card. Read the flashing guide before installing.</p>
 <section>
 <label for="file">Choose the unmodified Leica 2.014 update</label>
@@ -41,9 +41,14 @@ code,pre { overflow-wrap:anywhere; white-space:pre-wrap; font-size:.87rem }
 <p>Keep the original file separate. Save the new update in an empty folder, then copy it to the root of your camera-formatted SD card. Check the filename and verify the card copy above.</p>
 <details><summary>SHA-256 checksums</summary>
 <p>Original Leica 2.014<br><code>__STOCK__</code></p>
-<p>Atelier Performance Edition<br><code>__RESULT__</code></p>
+<p>Atelier Refined Edition with AWB Hold<br><code>__RESULT__</code></p>
 </details>
-<details><summary>Credits and licences</summary><pre>__NOTICES__</pre></details>
+<details><summary>Credits and licences</summary>
+<p>M8 Atelier adapted Portrait 160, Velvia 100 and Tungsten 800 from Andrea Volpato’s spektrafilm under CC BY-SA 4.0. The camera profiles use fitted colour matrices and tone curves. Refined Edition brings the Velvia red and blue responses closer to Leica Classic.</p>
+<pre>https://github.com/andreavolpato/spektrafilm</pre>
+<p>Tri-X 400 and Double-X 5222 use curves digitized by Jan Lohse for spectral_film_lut. M8 Atelier adapted their monochrome mixes and tone curves for the M8.</p>
+<pre>https://github.com/JanLohse/spectral_film_lut</pre>
+<pre>__NOTICES__</pre></details>
 </main>
 <script>
 'use strict';
@@ -86,7 +91,7 @@ input.addEventListener('change', async () => {
       save.hidden = false;
       statusLine.textContent = 'Original and patched files verified. Save the update separately from the original.';
     } else {
-      statusLine.textContent = 'Verified Atelier Performance Edition v2.014-atelier.2. ' +
+      statusLine.textContent = 'Verified Atelier Refined Edition __VERSION__. ' +
         (file.name === 'M8-2_014.UPD' ? 'The filename matches.' : 'Rename the card copy to M8-2_014.UPD.');
     }
   } catch (err) {

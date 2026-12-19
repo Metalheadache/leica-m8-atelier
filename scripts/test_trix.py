@@ -29,7 +29,7 @@ def jobs(image):
             c.job()
             yield mode,recipe,bytes(c.e.read(t.em.SCRATCH,78))
 
-def dsp(image,requests):
+def dsp(image,requests,*,probe=None,fields=2):
     mem=bytearray(0x60000)
     off,n=lut.wad(image)['BF']
     for core,addr,size,flags,block in a.bf_split.blocks(image[off:off+n]):
@@ -44,7 +44,7 @@ def dsp(image,requests):
     with tempfile.TemporaryDirectory() as temp:
         def run(*args):
             return subprocess.run(args,cwd=temp,check=True,timeout=15,capture_output=True,text=True)
-        run(tools/'as-new','-mcpu=bf561','-o','probe.o',SRC/'trix_sim.s')
+        run(tools/'as-new','-mcpu=bf561','-o','probe.o',probe or SRC/'trix_sim.s')
         run(tools/'objcopy','-j','.text','-O','binary','probe.o','probe.bin')
         harness=Path(temp,'probe.bin').read_bytes()
         mem[:len(harness)]=harness
@@ -56,6 +56,9 @@ def dsp(image,requests):
             '.data=0x20000','--set-start','0x20000','mem.bin','probe.elf')
         proc=run(tools/'run','--model','bf561','--memory-region','0,0x4000000','--memory-region','0xff800000,0x10000','probe.elf')
         nums=[int(v,16)-0x60000 for v in re.findall(r'= 0x([0-9a-fA-F]+)',proc.stdout+proc.stderr)]
+        if probe is not None:
+            assert len(nums)==len(requests)*fields
+            return [tuple(v+0x60000 for v in nums[i:i+fields]) for i in range(0,len(nums),fields)]
         assert len(nums)==len(requests)*2
         return list(zip(nums[::2],nums[1::2]))
 

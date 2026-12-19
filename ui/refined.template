@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refined Edition · M8 Atelier proofs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171716;color:#eeeae2;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1580px;width:94%;margin:20px auto}header,nav,.row,figcaption{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:9px}
+header,small,figcaption{font:11px/1.5 Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase}
+header{padding-bottom:14px;border-bottom:1px solid #4a4947;color:#a6a39b}header b{color:#eeeae2}b:before{content:'';display:inline-block;width:10px;height:10px;background:#e43b32;border-radius:50%;margin-right:9px}
+h1{font:normal 40px/1 Georgia,serif;letter-spacing:-1px;margin:20px 0}button,select{font:inherit;background:#262625;color:inherit;border:1px solid #514f4a;border-radius:4px;padding:8px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:white}button[aria-pressed=true]{background:#eeeae2;color:#171716}nav{justify-content:start;margin-bottom:14px}
+#photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;min-width:0}img{max-height:65vh;object-fit:contain;width:100%;display:block}figcaption{margin:0 0 8px;color:#c7c1b7}
+#photos.single{display:block}#photos.single figure:not(.visible){display:none}
+p{max-width:88ch;color:#bfbab2}footer{border-top:1px solid #4a4947;font-size:12px;color:#999790;padding:14px 0}a{color:inherit}#metric{font:normal 21px/1.25 Georgia,serif;margin:18px 0 0}
+@media(max-width:700px){button,select{padding:7px;font-size:14px}h1{font-size:31px;margin-bottom:4px}.row{margin-bottom:12px}figcaption{font-size:10px;letter-spacing:.6px}}
+</style>
+<main><header><b>M8 Atelier  /  2.014</b>JPEG simulation &nbsp; · &nbsp; Private proofs</header>
+<div class="row"><h1>Refined Edition</h1><select aria-label="Frame" id="frame"></select></div>
+<nav><button id="v">Velvia 100</button><button id="d">Double-X 5222</button><button id="mode"></button><button id="flip">Flip A / B</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav>
+<div id="photos">
+<figure><figcaption>A &nbsp; Collection III</figcaption><img id="a"></figure>
+<figure><figcaption>B &nbsp; Refined Edition</figcaption><img id="b"></figure>
+</div>
+<div id="metric"></div><p id="note"></p>
+<footer>JPEG table simulations use the same exposure and recorded DNG white balance for both views. The new Auto WB routine is tested separately. Filter use is unknown. Binned previews omit lens shading, sharpening, noise reduction and JPEG compression. Press A or B to inspect one rendering and use the arrow keys to browse.<br>
+M8.2 frames by Kevin Carter via <a href="https://www.photographyblog.com/reviews/leica_m82_review">Photography Blog</a> · M8 river via <a href="https://rawsamples.ch/index.php/en/leica">RAWSAMPLES.CH</a>. Photographs belong to their owners. Private review only.<br>Modified Velvia profile from <a href="https://github.com/andreavolpato/spektrafilm">spektrafilm</a> © Andrea Volpato, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · B&amp;W data via <a href="https://github.com/JanLohse/spectral_film_lut">Jan Lohse</a>.</footer>
+</main><script>
+const frames=__FRAMES__, $=id=>document.getElementById(id), frame=$('frame');
+let film=0, single=matchMedia('(max-width:700px)').matches,side=1;
+frames.forEach((s,i)=>frame.add(new Option(s.name,i)));
+function draw(){
+ const s=frames[frame.selectedIndex];
+ for(const [i,id] of ['a','b'].entries()){
+  const im=$(id);im.src=s.images[2*film+i];im.alt=s.name+' · '+$(film?'d':'v').textContent+' · '+im.previousElementSibling.textContent;
+  im.parentNode.classList.toggle('visible',i===side)
+ }
+ for(const [i,k] of ['v','d'].entries())$(k).setAttribute('aria-pressed',film===i);
+ $('photos').classList.toggle('single',single);$('mode').textContent=single?'Side by side':'Single frame';
+ $('metric').textContent=film?'Double-X 5222   /   Shadow separation':('Velvia 100   /   Blue channel at the ceiling   '+s.blue.join(' → '));
+ $('note').textContent=film?'Look into dark clothing, roof tiles and tree bark. The deep blacks and neutral middle grey stay anchored. The new mix gives red subjects a little more weight and blue subjects a little less.':'Look at gradations in skies and reflections. The percentages count pixels at or above the blue limit before the tone curve, including white objects. They cannot establish sensor clipping or recovered detail.';
+}
+function step(i){frame.selectedIndex=(frame.selectedIndex+i+frames.length)%frames.length;draw()}
+frame.onchange=draw;$('v').onclick=()=>{film=0;draw()};$('d').onclick=()=>{film=1;draw()};
+$('mode').onclick=()=>{single=!single;draw()};$('flip').onclick=()=>{single=true;side=1-side;draw()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+document.onkeydown=e=>{if(e.target===frame)return;if(['a','b'].includes(e.key)){side=+(e.key==='b');single=true;draw()}if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};draw()
+</script></html>

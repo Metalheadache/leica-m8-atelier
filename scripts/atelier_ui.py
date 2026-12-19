@@ -44,11 +44,11 @@ def geometry():
     require(set(layout)==set(sum(PAGES,[])),'State list mismatch')
     return layout
 
-def compile_layers(layout):
+def compile_layers(layout, pages=PAGES):
     # Group primitives by the states that draw them. One enable word per state.
     # Preserve drawing order where shapes intersect, e.g. pointer over ticks.
     blocks={}
-    for page,keys in enumerate(PAGES):
+    for page,keys in enumerate(pages):
         hits={}
         for index,key in enumerate(keys):
             for l in layout[key]['layers']:
@@ -91,16 +91,25 @@ def build():
     syms={k:0x29320+v for k,v in edition.a.m8_asm.symbols(str(SOURCE)).items()}
     spans=[(syms[a],syms[b]) for a,b in [('start','entry_end'),('blank','stats_end'),
           ('draw','draw_end'),('film','select_end')]]
+    result,metrics=pack_pages(base,blocks,code,syms,spans,SLOTS)
+    require(sha(result)==DIGEST,'Image differs from the verified Performance Edition firmware')
+    return result,dict(base=sha(base),image=sha(result),design=GEOMETRY,asm=sha(SOURCE.read_bytes()),
+        **metrics,status=STATUS,version=VERSION,bytes=len(result))
+
+
+def pack_pages(base,blocks,code,syms,spans,slots):
+    """Pack the specified UI variant into its bounded paint regions."""
+    pxa=edition.d.pxa_of(base)
     ends=dict(spans)
-    free={a:ends.get(a,a) for a,b in SLOTS}
-    require(set(ends)<=set(free) and all(free[a]<=b for a,b in SLOTS),'ARM overflow')
+    free={a:ends.get(a,a) for a,b in slots}
+    require(set(ends)<=set(free) and all(free[a]<=b for a,b in slots),'ARM overflow')
     def size(v):
         return len(v) if isinstance(v,bytes) else 1+sum(1+5*len(g) for g in v)
     addresses={}
     for k,v in sorted(blocks.items(),key=lambda kv:-size(kv[1])):
         n=size(v)
         choices=[]
-        for a,b in SLOTS:
+        for a,b in slots:
             loc=free[a]
             if k.startswith('masks'):loc=(loc+3)&~3
             if loc+n<=b:choices.append((b-loc-n,a,loc))
@@ -135,14 +144,12 @@ def build():
     for (page,vt),pair in zip(VTS.items(),OLD):
         require(unpack_from('<II',pxa,vt+0x48-0x20000)==pair,'Wrong paint callbacks')
         write(vt+0x48,pack('<II',syms['blank'],syms[page]))
-    allowed=SLOTS+[(vt+0x48,vt+0x50) for vt in VTS.values()]
+    allowed=slots+[(vt+0x48,vt+0x50) for vt in VTS.values()]
     require(all(any(a<=p and p+n<=b for a,b in allowed) for p,n in edits.items()),'Outside UI')
     result=bytes(output)
     require(len(result)==len(base),'Size changed')
-    require(sha(result)==DIGEST,'Image differs from the verified Performance Edition firmware')
-    return result,dict(base=sha(base),image=sha(result),design=GEOMETRY,asm=sha(SOURCE.read_bytes()),
-        data_bytes=sum(map(size,blocks.values())),code_bytes=sum(b-a for a,b in spans),
-        changed_bytes=sum(a!=b for a,b in zip(result,base)),status=STATUS,version=VERSION,bytes=len(result))
+    return result,dict(data_bytes=sum(map(size,blocks.values())),code_bytes=sum(b-a for a,b in spans),
+                       changed_bytes=sum(a!=b for a,b in zip(result,base)))
 
 def verify():
     data,meta=build()

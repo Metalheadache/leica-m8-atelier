@@ -15,3 +15,35 @@ Modified by M8 Atelier. Vision3 500T with Kodak Endura Premier sampled in
 deterministic LUT mode (tungsten.cube). The camera colour fit (tungsten.json)
 uses a 70% print target with gently cooler chromatic shadows. The desktop
 halation pass is separate from the LUT and from the firmware.
+
+Collection
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+CC BY-SA 4.0. See SPEKTRAFILM_LICENSE.txt.
+Modified by M8 Atelier. Chrome 64 (chrome64.json) uses a sampled Kodachrome
+64 direct positive, neutral anchors, 90% adapted target, and an sRGB matrix fit.
+Double-X (doublex.json) uses separate digitized 5222 and 2302 data from
+Jan Lohse, MIT, notices/spectral_film_lut.txt.
+
+Collection II
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+CC BY-SA 4.0. See SPEKTRAFILM_LICENSE.txt.
+Modified by M8 Atelier. Velvia 100 positive (velvia.json) has a stronger
+chroma and contrast target. Vision3 250D with Kodak 2383 (250d.json) has
+a softer, muted daylight grade in Adobe RGB. The viewer also includes
+studies of Ektar 100 on Endura Premier and Vision3 50D on 2393. All four
+use neutral anchors and native matrix and tone curve fitting.
+
+Collection III
+The Velvia 100 fit is unchanged. The 250D fit is retired. The Adobe RGB
+Low saturation and Low contrast slots return to their Performance Edition
+tables. The six retained JPEG recipes keep their previous colour settings.
+
+Refined Edition with AWB Hold
+The Velvia 100 fit retains the spektrafilm positive and the Collection III
+tone curve. M8 Atelier moved the blue matrix row 50% and the red row 10%
+toward Leica Classic, keeping neutral inputs neutral. The underlying Velvia
+fit and adaptation remain under CC BY-SA 4.0. See SPEKTRAFILM_LICENSE.txt.
+Double-X 5222 uses a revised monochrome mix and shadow response with the
+5222 and 2302 data credited above. Tri-X retains the Collection III shoulder.

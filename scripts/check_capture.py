@@ -19,8 +19,20 @@ def main():
     group.add_argument('--awb', action='store_true')
     group.add_argument('--trix', action='store_true')
     group.add_argument('--edition', action='store_true')
+    group.add_argument('--collection', action='store_true')
+    group.add_argument('--refined', action='store_true')
+    group.add_argument('--hold', action='store_true')
     args = ap.parse_args()
-    if args.edition:
+    if args.hold:
+        from awb_hold import verify
+        image = verify()
+    elif args.refined:
+        from refined import verify
+        image = verify()
+    elif args.collection:
+        from collection import verify
+        image = verify()
+    elif args.edition:
         from atelier_ui import verify
         image = verify()
     elif args.trix:
